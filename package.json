@@ -1,0 +1,19 @@
+{
+  "name": "banh-mi-shop",
+  "version": "1.0.0",
+  "description": "Website bán bánh mì: thực đơn, giỏ hàng, đặt đơn, tra cứu đơn và trang quản trị. Không cần cài thêm gói nào.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18.18"
+  },
+  "scripts": {
+    "start": "node server/index.mjs",
+    "dev": "node --watch server/index.mjs",
+    "test": "node --test",
+    "test:e2e": "node tests/e2e/run.mjs",
+    "check": "node scripts/check-project.mjs",
+    "set-domain": "node scripts/set-domain.mjs"
+  },
+  "license": "UNLICENSED"
+}

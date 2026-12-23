@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Quản lý đơn hàng</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Trang quản lý đơn hàng dành cho chủ cửa hàng.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="../js/theme-boot.js"></script>
+</head>
+<body class="admin">
+  <div id="sr-live" class="sr-only" role="status" aria-live="polite"></div>
+  <header class="admin-bar">
+    <div class="admin-bar__inner">
+      <h1>Quản lý đơn hàng</h1>
+      <div class="admin-bar__tools" id="bar-tools" hidden>
+        <span class="field__hint" id="updated" aria-live="off"></span>
+        <button class="btn btn--secondary btn--sm" id="btn-refresh" type="button">Làm mới</button>
+        <button class="btn btn--ghost btn--sm" id="btn-logout" type="button">Đăng xuất</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <section class="admin-login" id="login" aria-labelledby="login-title">
+      <h2 id="login-title">Đăng nhập quản trị</h2>
+      <p class="field__hint">Nhập mã quản trị được đặt trong biến môi trường <code>ADMIN_TOKEN</code> của máy chủ. Mã chỉ được giữ trong tab này và bị xóa khi bạn đóng tab hoặc đăng xuất.</p>
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label class="field__label" for="token">Mã quản trị</label>
+          <input class="field__input" id="token" name="token" type="password" autocomplete="current-password" required aria-describedby="login-error">
+          <p class="field__error" id="login-error" hidden></p>
+        </div>
+        <button class="btn btn--primary btn--block" id="login-btn" type="submit">Đăng nhập</button>
+      </form>
+    </section>
+
+    <section id="board" hidden aria-label="Danh sách đơn hàng">
+      <div class="admin-filters" id="filters" role="group" aria-label="Lọc theo trạng thái"></div>
+      <p class="menu-count" id="count" role="status"></p>
+      <div id="notice" hidden></div>
+      <ul class="orders" id="orders"></ul>
+    </section>
+  </main>
+
+  <div class="toasts" id="toasts" role="region" aria-label="Thông báo"></div>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

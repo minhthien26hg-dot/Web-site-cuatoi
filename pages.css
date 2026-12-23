@@ -1,0 +1,17 @@
+/* Trang phụ: 404 và chính sách */
+.page-center { display: grid; justify-items: center; align-content: center; gap: var(--sp-4); min-height: 100dvh; padding: var(--sp-6) max(16px, env(safe-area-inset-left, 0px)); text-align: center; }
+.page-center p { max-width: 46ch; color: var(--text-2); }
+.page-center__logo { width: 72px; height: 72px; }
+.eyebrow { color: var(--primary-text); font-size: var(--fs-sm); font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+.doc-bar { border-bottom: 1px solid var(--line); background: var(--surface); }
+.doc-bar__inner, .doc { width: min(780px, 100% - 2 * max(16px, env(safe-area-inset-left, 0px))); margin-inline: auto; }
+.doc-bar__inner { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding-block: var(--sp-3); }
+.doc-bar .brand { display: inline-flex; align-items: center; gap: 0.6em; font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; text-decoration: none; }
+.doc-bar .brand img { width: 36px; height: 36px; }
+.doc { padding-block: var(--sp-6) var(--sp-8); }
+.doc h1 { margin-bottom: var(--sp-3); }
+.doc h2 { margin-top: var(--sp-6); margin-bottom: var(--sp-2); scroll-margin-top: var(--sp-5); }
+.doc p, .doc li { color: var(--text); }
+.doc ul { display: grid; gap: var(--sp-2); margin-block: var(--sp-3); padding-left: 1.3em; list-style: disc; }
+.doc .notice { margin-block: var(--sp-4); }
+.doc nav ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--sp-2); }

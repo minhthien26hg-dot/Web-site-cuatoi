@@ -1,0 +1,279 @@
+{
+  "version": 1,
+  "shop": {
+    "isSample": true,
+    "name": "Ổ Giòn",
+    "tagline": "Bánh mì nướng giòn, nhân đầy đặn",
+    "codePrefix": "OG",
+    "phone": "0900 000 000",
+    "zalo": "0900000000",
+    "email": "xinchao@o-gion.example",
+    "address": "Số 1 Đường Mẫu, Quận 1, TP. Hồ Chí Minh",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "hours": {
+      "mon": ["06:00", "21:30"],
+      "tue": ["06:00", "21:30"],
+      "wed": ["06:00", "21:30"],
+      "thu": ["06:00", "21:30"],
+      "fri": ["06:00", "21:30"],
+      "sat": ["06:00", "21:30"],
+      "sun": ["06:30", "21:00"]
+    },
+    "social": {},
+    "bank": null
+  },
+  "delivery": {
+    "etaMinutes": [25, 40],
+    "leadMinutes": 30,
+    "minOrder": 30000,
+    "freeOver": 120000,
+    "maxQtyPerLine": 20,
+    "maxItems": 60,
+    "zones": [
+      { "id": "gan", "label": "Gần cửa hàng (dưới 3 km)", "fee": 15000 },
+      { "id": "xa", "label": "Xa hơn (3 đến 6 km)", "fee": 25000 }
+    ]
+  },
+  "promos": [
+    { "code": "GIONNGAY", "type": "percent", "value": 10, "maxDiscount": 20000, "minSubtotal": 60000, "label": "Giảm 10% (tối đa 20.000₫) cho đơn từ 60.000₫" },
+    { "code": "CHAOBAN", "type": "fixed", "value": 15000, "minSubtotal": 90000, "label": "Giảm 15.000₫ cho đơn từ 90.000₫" },
+    { "code": "FREESHIP", "type": "freeship", "minSubtotal": 50000, "label": "Miễn phí giao hàng cho đơn từ 50.000₫" }
+  ],
+  "categories": [
+    { "id": "banh-mi", "label": "Bánh mì" },
+    { "id": "an-vat", "label": "Ăn vặt" },
+    { "id": "combo", "label": "Combo" },
+    { "id": "do-uong", "label": "Đồ uống" }
+  ],
+  "optionGroups": {
+    "cay": {
+      "label": "Mức cay", "type": "single", "required": true, "default": "khong-cay",
+      "choices": [
+        { "id": "khong-cay", "label": "Không cay", "price": 0 },
+        { "id": "cay-vua", "label": "Cay vừa", "price": 0 },
+        { "id": "cay-nhieu", "label": "Cay nhiều", "price": 0 }
+      ]
+    },
+    "bo-bot": {
+      "label": "Bỏ bớt", "hint": "Không tính phí", "type": "multiple",
+      "choices": [
+        { "id": "ngo", "label": "Không ngò", "price": 0 },
+        { "id": "hanh", "label": "Không hành", "price": 0 },
+        { "id": "dua-leo", "label": "Không dưa leo", "price": 0 },
+        { "id": "do-chua", "label": "Không đồ chua", "price": 0 },
+        { "id": "pate", "label": "Không pate", "price": 0 }
+      ]
+    },
+    "them": {
+      "label": "Thêm nhân", "type": "multiple",
+      "choices": [
+        { "id": "trung", "label": "Thêm trứng ốp la", "price": 8000 },
+        { "id": "pate", "label": "Thêm pate", "price": 5000 },
+        { "id": "cha-lua", "label": "Thêm chả lụa", "price": 10000 },
+        { "id": "phomai", "label": "Thêm phô mai", "price": 8000 }
+      ]
+    },
+    "nuoc-combo": {
+      "label": "Chọn nước trong combo", "type": "single", "required": true, "default": "ca-phe",
+      "choices": [
+        { "id": "ca-phe", "label": "Cà phê sữa đá", "price": 0 },
+        { "id": "dau-nanh", "label": "Sữa đậu nành", "price": 0 },
+        { "id": "tra-dao", "label": "Trà đào cam sả", "price": 6000 }
+      ]
+    },
+    "da": {
+      "label": "Lượng đá", "type": "single", "required": true, "default": "vua",
+      "choices": [
+        { "id": "nhieu", "label": "Nhiều đá", "price": 0 },
+        { "id": "vua", "label": "Vừa đá", "price": 0 },
+        { "id": "it", "label": "Ít đá", "price": 0 },
+        { "id": "khong", "label": "Không đá", "price": 0 }
+      ]
+    },
+    "duong": {
+      "label": "Độ ngọt", "type": "single", "required": true, "default": "100",
+      "choices": [
+        { "id": "100", "label": "100% đường", "price": 0 },
+        { "id": "70", "label": "70% đường", "price": 0 },
+        { "id": "50", "label": "50% đường", "price": 0 },
+        { "id": "30", "label": "30% đường", "price": 0 }
+      ]
+    },
+    "nhiet-do": {
+      "label": "Nhiệt độ", "type": "single", "required": true, "default": "nong",
+      "choices": [
+        { "id": "nong", "label": "Nóng", "price": 0 },
+        { "id": "lanh", "label": "Lạnh", "price": 0 }
+      ]
+    }
+  },
+  "products": [
+    {
+      "id": "bm-thit-nguoi", "category": "banh-mi", "name": "Bánh mì thịt nguội đặc biệt", "price": 32000,
+      "description": "Thịt nguội, chả lụa, pate gan béo mịn, dưa leo, đồ chua, ngò và ớt trong ổ bánh nướng giòn.",
+      "ingredients": ["Thịt nguội", "Chả lụa", "Pate gan", "Dưa leo", "Đồ chua", "Ngò", "Ớt"],
+      "tags": ["goi-y"], "spicy": 1, "vegetarian": false, "featured": true,
+      "options": ["cay", "bo-bot", "them"],
+      "art": { "kind": "bread", "accent": "#E9A23B", "fillings": ["pate", "nguoi", "chalua", "dualeo", "dochua", "ngo", "ot"] }
+    },
+    {
+      "id": "bm-cha-lua-pate", "category": "banh-mi", "name": "Bánh mì chả lụa pate", "price": 25000,
+      "description": "Món cơ bản được gọi nhiều buổi sáng: chả lụa dày, pate, bơ, đồ chua và ngò.",
+      "ingredients": ["Chả lụa", "Pate gan", "Bơ", "Đồ chua", "Ngò"],
+      "tags": [], "spicy": 0, "vegetarian": false, "featured": false,
+      "options": ["cay", "bo-bot", "them"],
+      "art": { "kind": "bread", "accent": "#F2B5A0", "fillings": ["pate", "chalua", "dochua", "ngo"] }
+    },
+    {
+      "id": "bm-xiu-mai", "category": "banh-mi", "name": "Bánh mì xíu mại sốt cà", "price": 30000,
+      "description": "Xíu mại viên mềm ninh trong sốt cà chua đậm vị, ăn kèm đồ chua và ngò.",
+      "ingredients": ["Xíu mại", "Sốt cà chua", "Đồ chua", "Ngò", "Hành lá"],
+      "tags": [], "spicy": 0, "vegetarian": false, "featured": false,
+      "options": ["cay", "bo-bot", "them"],
+      "optionOverrides": { "bo-bot": ["ngo", "hanh", "do-chua"] },
+      "art": { "kind": "bread", "accent": "#E86A4A", "fillings": ["xiumai", "dochua", "ngo", "hanh"] }
+    },
+    {
+      "id": "bm-heo-quay", "category": "banh-mi", "name": "Bánh mì heo quay da giòn", "price": 38000,
+      "description": "Heo quay da giòn rụm, thịt mềm, dưa leo, đồ chua và nước sốt riêng của quán.",
+      "ingredients": ["Heo quay", "Dưa leo", "Đồ chua", "Ngò", "Ớt"],
+      "tags": ["goi-y"], "spicy": 1, "vegetarian": false, "featured": true,
+      "options": ["cay", "bo-bot", "them"],
+      "art": { "kind": "bread", "accent": "#D9822B", "fillings": ["heoquay", "dualeo", "dochua", "ngo", "ot"] }
+    },
+    {
+      "id": "bm-thit-nuong", "category": "banh-mi", "name": "Bánh mì thịt nướng sả", "price": 35000,
+      "description": "Thịt heo ướp sả mật ong nướng than hoa, dưa leo, đồ chua, hành phi.",
+      "ingredients": ["Thịt nướng sả", "Dưa leo", "Đồ chua", "Ngò", "Hành phi"],
+      "tags": [], "spicy": 0, "vegetarian": false, "featured": true,
+      "options": ["cay", "bo-bot", "them"],
+      "art": { "kind": "bread", "accent": "#C96A2E", "fillings": ["nuong", "dualeo", "dochua", "ngo"] }
+    },
+    {
+      "id": "bm-ga-nuong", "category": "banh-mi", "name": "Bánh mì gà nướng mật ong", "price": 36000,
+      "description": "Gà xé nướng mật ong thơm lừng, rau mùi, dưa leo và chút sốt mayonnaise.",
+      "ingredients": ["Gà nướng mật ong", "Dưa leo", "Rau mùi", "Sốt mayonnaise"],
+      "tags": [], "spicy": 0, "vegetarian": false, "featured": false,
+      "options": ["cay", "bo-bot", "them"],
+      "optionOverrides": { "bo-bot": ["ngo", "hanh", "dua-leo"] },
+      "art": { "kind": "bread", "accent": "#EBB04A", "fillings": ["ga", "dualeo", "ngo"] }
+    },
+    {
+      "id": "bm-bo-tieu-den", "category": "banh-mi", "name": "Bánh mì bò sốt tiêu đen", "price": 42000,
+      "description": "Bò mềm xào sốt tiêu đen cay nhẹ, hành tây, dưa leo và ngò.",
+      "ingredients": ["Bò sốt tiêu đen", "Hành tây", "Dưa leo", "Ngò"],
+      "tags": ["moi"], "spicy": 1, "vegetarian": false, "featured": false,
+      "options": ["cay", "bo-bot", "them"],
+      "optionOverrides": { "bo-bot": ["ngo", "hanh", "dua-leo"] },
+      "art": { "kind": "bread", "accent": "#8B4A2B", "fillings": ["bo", "dualeo", "ngo", "hanh"] }
+    },
+    {
+      "id": "bm-cha-ca", "category": "banh-mi", "name": "Bánh mì chả cá chiên", "price": 30000,
+      "description": "Chả cá chiên vàng, đồ chua, dưa leo và nước sốt chua ngọt.",
+      "ingredients": ["Chả cá chiên", "Đồ chua", "Dưa leo", "Ngò"],
+      "tags": [], "spicy": 0, "vegetarian": false, "featured": false,
+      "options": ["cay", "bo-bot", "them"],
+      "optionOverrides": { "bo-bot": ["ngo", "hanh", "dua-leo", "do-chua"] },
+      "art": { "kind": "bread", "accent": "#F0C36B", "fillings": ["chaca", "dochua", "dualeo", "ngo"] }
+    },
+    {
+      "id": "bm-op-la", "category": "banh-mi", "name": "Bánh mì ốp la", "price": 22000,
+      "description": "Hai trứng ốp la lòng đào, pate, nước tương và hành lá. Bữa sáng gọn nhẹ.",
+      "ingredients": ["Trứng ốp la", "Pate gan", "Nước tương", "Hành lá"],
+      "tags": [], "spicy": 0, "vegetarian": false, "featured": false,
+      "options": ["cay", "bo-bot", "them"],
+      "optionOverrides": { "bo-bot": ["ngo", "hanh", "pate"], "them": ["pate", "cha-lua", "phomai"] },
+      "art": { "kind": "bread", "accent": "#F6D55C", "fillings": ["pate", "trung", "hanh"] }
+    },
+    {
+      "id": "bm-chay-nam", "category": "banh-mi", "name": "Bánh mì chay nấm xào sả", "price": 28000,
+      "description": "Nấm xào sả ớt, đậu hũ chiên, dưa leo, đồ chua và ngò. Không thịt, cá, trứng.",
+      "ingredients": ["Nấm xào sả ớt", "Đậu hũ chiên", "Dưa leo", "Đồ chua", "Ngò"],
+      "tags": ["chay"], "spicy": 1, "vegetarian": true, "featured": false,
+      "options": ["cay", "bo-bot"],
+      "optionOverrides": { "bo-bot": ["ngo", "hanh", "dua-leo", "do-chua"] },
+      "art": { "kind": "bread", "accent": "#7FB069", "fillings": ["nam", "dauhu", "dualeo", "dochua", "ngo"] }
+    },
+    {
+      "id": "bm-chay-dau-hu", "category": "banh-mi", "name": "Bánh mì đậu hũ sốt cà", "price": 25000,
+      "description": "Đậu hũ non chiên giòn rim sốt cà chua, rau mùi và đồ chua. Không thịt, cá, trứng.",
+      "ingredients": ["Đậu hũ chiên", "Sốt cà chua", "Rau mùi", "Đồ chua"],
+      "tags": ["chay"], "spicy": 0, "vegetarian": true, "featured": false,
+      "options": ["cay", "bo-bot"],
+      "optionOverrides": { "bo-bot": ["ngo", "hanh", "do-chua"] },
+      "art": { "kind": "bread", "accent": "#E86A4A", "fillings": ["dauhu", "dochua", "ngo"] }
+    },
+    {
+      "id": "que-pate-cay", "category": "an-vat", "name": "Bánh mì que pate cay", "price": 12000,
+      "description": "Ổ nhỏ giòn rụm phết pate cay kiểu Hải Phòng. Ăn vặt hoặc làm quà chiều.",
+      "ingredients": ["Pate cay"],
+      "tags": [], "spicy": 2, "vegetarian": false, "featured": false,
+      "options": ["cay"],
+      "art": { "kind": "stick", "accent": "#D9442E", "fillings": ["pate", "ot"] }
+    },
+    {
+      "id": "que-cha-bong", "category": "an-vat", "name": "Bánh mì que chà bông", "price": 15000,
+      "description": "Bánh mì que nướng giòn, phết bơ, rắc chà bông heo và hành phi.",
+      "ingredients": ["Bơ", "Chà bông", "Hành phi"],
+      "tags": [], "spicy": 0, "vegetarian": false, "featured": false,
+      "options": ["cay"],
+      "art": { "kind": "stick", "accent": "#E9A23B", "fillings": ["chabong"] }
+    },
+    {
+      "id": "combo-sang", "category": "combo", "name": "Combo Sáng", "price": 39000,
+      "description": "Một bánh mì ốp la kèm một ly nước tùy chọn. Rẻ hơn mua lẻ 5.000₫.",
+      "ingredients": ["Bánh mì ốp la", "Nước tùy chọn"],
+      "tags": ["goi-y"], "spicy": 0, "vegetarian": false, "featured": true,
+      "options": ["nuoc-combo", "cay", "da"],
+      "art": { "kind": "combo", "accent": "#F6D55C", "fillings": ["pate", "trung", "hanh"], "drink": "cafe" }
+    },
+    {
+      "id": "combo-doi", "category": "combo", "name": "Combo Đôi", "price": 99000,
+      "description": "Hai bánh mì thịt nguội đặc biệt và hai ly nước cùng loại. Rẻ hơn mua lẻ 21.000₫.",
+      "ingredients": ["2 bánh mì thịt nguội đặc biệt", "2 ly nước cùng loại"],
+      "tags": [], "spicy": 1, "vegetarian": false, "featured": false,
+      "options": ["nuoc-combo", "cay", "bo-bot", "da"],
+      "art": { "kind": "combo", "accent": "#E9A23B", "fillings": ["pate", "nguoi", "chalua", "dualeo", "dochua", "ngo"], "drink": "tradao" }
+    },
+    {
+      "id": "combo-gia-dinh", "category": "combo", "name": "Combo Gia đình", "price": 179000,
+      "description": "Bốn ổ bánh mì (2 thịt nguội, 1 heo quay, 1 xíu mại) và bốn ly nước cùng loại.",
+      "ingredients": ["2 bánh mì thịt nguội", "1 bánh mì heo quay", "1 bánh mì xíu mại", "4 ly nước cùng loại"],
+      "tags": ["goi-y"], "spicy": 1, "vegetarian": false, "featured": true,
+      "options": ["nuoc-combo", "cay", "da"],
+      "art": { "kind": "combo", "accent": "#D9822B", "fillings": ["heoquay", "nguoi", "xiumai", "dualeo", "dochua", "ngo"], "drink": "mia" }
+    },
+    {
+      "id": "ca-phe-sua-da", "category": "do-uong", "name": "Cà phê sữa đá", "price": 22000,
+      "description": "Cà phê phin đậm, pha sữa đặc, rót trên đá viên.",
+      "ingredients": ["Cà phê phin", "Sữa đặc"],
+      "tags": [], "spicy": 0, "vegetarian": true, "featured": false,
+      "options": ["da", "duong"],
+      "art": { "kind": "drink", "accent": "#A06A42", "drink": "cafe" }
+    },
+    {
+      "id": "tra-dao-cam-sa", "category": "do-uong", "name": "Trà đào cam sả", "price": 28000,
+      "description": "Trà đen ủ lạnh, đào miếng, cam tươi và sả đập dập. Thanh và dễ uống.",
+      "ingredients": ["Trà đen", "Đào miếng", "Cam", "Sả"],
+      "tags": ["moi"], "spicy": 0, "vegetarian": true, "featured": false,
+      "options": ["da", "duong"],
+      "art": { "kind": "drink", "accent": "#F29A5C", "drink": "tradao" }
+    },
+    {
+      "id": "sua-dau-nanh", "category": "do-uong", "name": "Sữa đậu nành", "price": 15000,
+      "description": "Đậu nành xay nấu mỗi sáng, dùng nóng hoặc lạnh.",
+      "ingredients": ["Đậu nành", "Đường"],
+      "tags": [], "spicy": 0, "vegetarian": true, "featured": false,
+      "options": ["nhiet-do", "duong"],
+      "art": { "kind": "drink", "accent": "#E8DCC0", "drink": "daunanh" }
+    },
+    {
+      "id": "nuoc-mia-tac", "category": "do-uong", "name": "Nước mía tắc", "price": 18000,
+      "description": "Nước mía ép tươi vắt thêm tắc, mát và ngọt thanh.",
+      "ingredients": ["Mía", "Tắc"],
+      "tags": [], "spicy": 0, "vegetarian": true, "featured": false,
+      "options": ["da"],
+      "art": { "kind": "drink", "accent": "#A8C96A", "drink": "mia" }
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+/*
+  Hệ thống thiết kế "Ổ Giòn".
+  Ý tưởng: bảng thực đơn của xe bánh mì đầu ngõ. Xanh ngò làm nền, vàng vỏ bánh và đỏ ớt làm điểm nhấn,
+  chữ tiêu đề đậm và hẹp như bảng hiệu sơn tay, thẻ món xếp như phiếu gọi món.
+  Muốn đổi thương hiệu: sửa các màu --primary, --secondary, --accent và hai phông chữ bên dưới.
+*/
+:root {
+  /* Màu: bảng sáng (mặc định) */
+  --bg: #fbfaf6;
+  --surface: #ffffff;
+  --surface-2: #f3f1e9;
+  --line: #e5e1d5;
+  --line-strong: #cfc9b9;
+  --control-border: #8a8374;
+  --text: #1d1a16;
+  --text-2: #5a544a;
+
+  --primary: #c8281a;          /* nền nút chính */
+  --primary-hover: #a91f13;
+  --on-primary: #ffffff;
+  --primary-text: #c8281a;     /* chữ và biểu tượng màu thương hiệu trên nền sáng */
+  --secondary: #1f5b45;        /* xanh ngò: nền phần đầu trang, chân trang */
+  --secondary-text: #1f5b45;
+  --on-secondary: #fff8e7;
+  --on-secondary-2: #cfe3d8;
+  --accent: #ffc83d;           /* vàng vỏ bánh */
+  --on-accent: #2a1f00;
+
+  --success: #17794a;
+  --success-bg: #e3f4ea;
+  --warning: #8f5400;
+  --warning-bg: #fdf0d8;
+  --error: #b3261e;
+  --error-bg: #fbe7e5;
+  --focus: #1b5fd6;
+
+  --shadow-1: 0 1px 2px rgb(29 26 22 / 0.06), 0 4px 14px rgb(29 26 22 / 0.06);
+  --shadow-2: 0 2px 4px rgb(29 26 22 / 0.06), 0 18px 40px rgb(29 26 22 / 0.14);
+  --scrim: rgb(20 16 10 / 0.55);
+
+  /* Chữ */
+  --font-display: "Bricolage Grotesque", "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-h3: 1.25rem;
+  --fs-h2: clamp(1.9rem, 1.35rem + 2.3vw, 3rem);
+  --fs-h1: clamp(2.6rem, 1.55rem + 4.9vw, 5.1rem);
+
+  /* Khoảng cách và hình khối */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4.5rem;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 22px;
+  --r-pill: 999px;
+  --container: 1180px;
+  --header-h: 68px;
+
+  /* Chuyển động */
+  --ease: cubic-bezier(0.22, 0.8, 0.28, 1);
+  --t-fast: 140ms;
+  --t-med: 260ms;
+
+  color-scheme: light;
+}
+
+/* Bảng tối: theo hệ điều hành, trừ khi người dùng đã chọn sáng bằng nút chuyển giao diện */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #13110e;
+    --surface: #1d1a16;
+    --surface-2: #27231d;
+    --line: #38332a;
+    --line-strong: #4c453a;
+    --control-border: #8d8573;
+    --text: #f6f0e3;
+    --text-2: #b9b09e;
+    --primary: #e8503a;
+    --primary-hover: #f06a55;
+    --on-primary: #1a0905;
+    --primary-text: #ff8c78;
+    --secondary: #0f3a2b;
+    --secondary-text: #7fd1a8;
+    --on-secondary: #fff3d6;
+    --on-secondary-2: #b4d4c3;
+    --success: #5bd08f;
+    --success-bg: #14301f;
+    --warning: #f2b14a;
+    --warning-bg: #35280f;
+    --error: #ff8a80;
+    --error-bg: #3a1a17;
+    --focus: #8db8ff;
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 14px rgb(0 0 0 / 0.3);
+    --shadow-2: 0 2px 4px rgb(0 0 0 / 0.4), 0 18px 40px rgb(0 0 0 / 0.5);
+    --scrim: rgb(0 0 0 / 0.65);
+    color-scheme: dark;
+  }
+}
+
+/* Cùng bảng tối, áp dụng khi người dùng chủ động chọn */
+:root[data-theme="dark"] {
+  --bg: #13110e;
+  --surface: #1d1a16;
+  --surface-2: #27231d;
+  --line: #38332a;
+  --line-strong: #4c453a;
+  --control-border: #8d8573;
+  --text: #f6f0e3;
+  --text-2: #b9b09e;
+  --primary: #e8503a;
+  --primary-hover: #f06a55;
+  --on-primary: #1a0905;
+  --primary-text: #ff8c78;
+  --secondary: #0f3a2b;
+  --secondary-text: #7fd1a8;
+  --on-secondary: #fff3d6;
+  --on-secondary-2: #b4d4c3;
+  --success: #5bd08f;
+  --success-bg: #14301f;
+  --warning: #f2b14a;
+  --warning-bg: #35280f;
+  --error: #ff8a80;
+  --error-bg: #3a1a17;
+  --focus: #8db8ff;
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 14px rgb(0 0 0 / 0.3);
+  --shadow-2: 0 2px 4px rgb(0 0 0 / 0.4), 0 18px 40px rgb(0 0 0 / 0.5);
+  --scrim: rgb(0 0 0 / 0.65);
+  color-scheme: dark;
+}
